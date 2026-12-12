@@ -45,16 +45,19 @@ function App() {
   }, [completed])
 
   // On mode change / first load, reset selection to the first enabled verse.
+  // Depend on `mode` rather than `items.length` so this runs synchronously with
+  // the mode change and stale indices from the previous mode never reach a render.
   useEffect(() => {
-    if (!items.length) return
-    const start = firstEnabledFrom(items, 0)
+    const nextItems = itemsForMode(sections, mode)
+    if (!nextItems.length) return
+    const start = firstEnabledFrom(nextItems, 0)
     setCurrentIndex(start)
     setSelStart(start)
     setSelEnd(start)
     setRangeMode(false)
     setAutoPlay(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, items.length])
+  }, [mode, sections])
 
   const markComplete = (key) => {
     if (key && !completed.includes(key)) setCompleted((c) => [...c, key])

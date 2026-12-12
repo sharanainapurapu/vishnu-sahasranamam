@@ -97,9 +97,13 @@ export const bundleContaining = (items, slokaNumber) =>
 // (a non-tutorial bundle is already one item; a tutorial range spans several).
 export const displayItemForRange = (items, lo, hi) => {
   if (!items.length) return null
-  const a = Math.max(0, Math.min(lo, hi))
-  const b = Math.min(items.length - 1, Math.max(lo, hi))
+  // Clamp both ends against the actual array length so stale indices from a
+  // previous mode never produce an undefined item and crash the render.
+  const last = items.length - 1
+  const a = Math.max(0, Math.min(last, Math.min(lo, hi)))
+  const b = Math.max(0, Math.min(last, Math.max(lo, hi)))
   const first = items[a]
+  if (!first) return null
   if (a === b) return first
 
   const merged = {}
