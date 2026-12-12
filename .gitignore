@@ -34,6 +34,8 @@ yarn-error.log*
 Audio Recordings/
 Audio Recordings 2/
 
+# Python
+__pycache__/
 # Agent workflow files
 .agents/
 .worktrees/

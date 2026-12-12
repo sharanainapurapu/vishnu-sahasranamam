@@ -33,10 +33,10 @@
         {
           "start": 2,
           "end": 2,
-          "enabled": false,
-          "audioKey": null,
-          "duration": 0.0,
-          "note": "missing file — enable when teacher shares"
+          "enabled": true,
+          "audioKey": "291dfd559f0c1ef3",
+          "duration": 230.365,
+          "note": ""
         },
         {
           "start": 3,
@@ -1519,10 +1519,10 @@
         {
           "start": 26,
           "end": 26,
-          "enabled": false,
-          "audioKey": null,
-          "duration": 0.0,
-          "note": "no file yet — enable when teacher shares"
+          "enabled": true,
+          "audioKey": "6457facd50c7c62e",
+          "duration": 279.168,
+          "note": ""
         },
         {
           "start": 27,

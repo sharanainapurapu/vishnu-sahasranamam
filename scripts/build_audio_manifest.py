@@ -17,9 +17,11 @@ Why a manifest instead of the app guessing from filenames:
 
 Design decisions baked in (flip in the DECISIONS block or the per-section config):
   - Purvapithika tutorial = slokas 1..24. The VS_PP_* scheme wins for 6..24.
-    Slokas 1,3,4,5 come from VSN _PP_01/03/04/05. Sloka 2 has no file -> disabled.
-    "VSN _PP_0" is treated as a section intro (not a numbered sloka) -> skipped.
-  - Uttarapithika tutorial = slokas 1..33. Sloka 26 has no file -> disabled.
+    Slokas 1..5 come from VSN _PP_01..05 (slokas 2 uses the later-shared
+    "VSN PP 02_8913" file). "VSN _PP_0" is treated as a section intro
+    (not a numbered sloka) -> skipped.
+  - Uttarapithika tutorial = slokas 1..33. Sloka 26 comes from the
+    later-shared "VSN UP 26_3868" file; the rest follow "VS_UP <n>".
   - Namalu tutorial = 1..108, all present. The extra "VSN 8-12" combined clip is
     exposed as a selectable combined item in tutorial mode.
   - Non-tutorial Namalu: bundles 27-30 and 51-52 have no file -> disabled.
@@ -154,6 +156,7 @@ def build_purvapithika():
     # (recorded as "VS_PP_24_Nyasa mantras").
     low = {
         1: find_one(t_dir, r"VSN ?_PP_0?1\..*"),
+        2: find_one(t_dir, r"VSN ?_?PP ?_?0?2(_\d+)?\.m4a"),
         3: find_one(t_dir, r"VSN ?_PP_0?3\..*"),
         4: find_one(t_dir, r"VSN ?_PP_0?4\..*"),
         5: find_one(t_dir, r"VSN_PP_ ?0?5\..*"),
@@ -161,8 +164,6 @@ def build_purvapithika():
     for n in range(1, 25):
         if n in low:
             src = low[n]
-        elif n == 2:
-            src = None
         elif n == 24:
             src = find_one(t_dir, r"VS_PP_24.*\.m4a")
         else:
@@ -213,11 +214,9 @@ def build_uttarapithika():
     t_dir = RAW / "Tutorial" / "UttaraPithika"
     tutorial = []
     for n in range(1, 34):
-        src = find_one(t_dir, rf"VS_UP {n}\..*")
-        if n == 26:
-            tutorial.append(Item(26, 26, None, enabled=False,
-                                 note="no file yet — enable when teacher shares"))
-            continue
+        # Covers the original "VS_UP <n>" scheme and the later-shared
+        # "VSN UP <n>_<id>" variant (sloka 26).
+        src = find_one(t_dir, rf"VS_UP {n}\..*", rf"VSN ?UP ?0?{n}(_\d+)?\.m4a")
         tutorial.append(Item(n, n, rel(src), enabled=src is not None,
                              note="" if src else "missing file"))
     # Non-tutorial: no files exist for Uttarapithika yet -> whole section disabled.
@@ -238,15 +237,20 @@ SECTION_BUILDERS = {
 
 
 def encode(src_rel: str, mode: str, section: str, canon: str, probe_only: bool) -> tuple[str, float]:
-    """Encode one raw file to mono 64k AAC under public/audio/<mode>/<key>.m4a."""
+    """Encode one raw file to mono 64k AAC under public/audio/<mode>/<key>.m4a.
+
+    The key is a deterministic hash of (mode, section, canon), so if the output
+    file already exists we reuse it instead of re-encoding — a re-run only
+    encodes genuinely new clips. Delete the output file to force a re-encode.
+    """
     key = audio_key(mode, section, canon)
     src = RAW / src_rel
     dur = probe_duration(src)
-    if probe_only:
-        return key, dur
     dest_dir = OUT_AUDIO / mode
     dest_dir.mkdir(parents=True, exist_ok=True)
     dest = dest_dir / f"{key}.m4a"
+    if probe_only or dest.exists():
+        return key, dur
     subprocess.run(
         ["ffmpeg", "-y", "-i", str(src), "-vn", "-ac", "1",
          "-c:a", "aac", "-b:a", TARGET_BITRATE, "-ar", TARGET_AR,
@@ -274,7 +278,9 @@ def main():
     }
 
     summary = []
-    for section, builder in SECTION_BUILDERS.items():
+    # Emit sections in recitation order, not builder-definition order.
+    for section in sorted(SECTION_META, key=lambda k: SECTION_META[k]["order"]):
+        builder = SECTION_BUILDERS[section]
         meta = SECTION_META[section]
         tutorial, nontutorial = builder()
 
