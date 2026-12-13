@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Production
+build/
+dist/
+
+# Vite
+.vite/
+
+# Misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor
+.vscode/
+.idea/
+
+# Raw teacher recordings — source material, never committed.
+# scripts/build_audio_manifest.py encodes these into public/audio/.
+Audio Recordings/
+Audio Recordings 2/
+
+# Python
+__pycache__/
+# Agent workflow files
+.agents/
+.worktrees/
