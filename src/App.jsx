@@ -151,7 +151,7 @@ function App() {
             className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-paper-line bg-paper-card text-sm font-semibold text-ink-700 hover:bg-paper-bg hover:border-ink-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500 whitespace-nowrap"
           >
             <Home className="w-4 h-4 flex-shrink-0" />
-            <span>Austin Hanuman</span>
+            <span>MDYC Home</span>
           </a>
 
           <img src={SWAMIJI_IMG} alt="Swamiji blessing"
