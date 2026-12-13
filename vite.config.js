@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
+// When deploying to a custom domain (programs.austinhanuman.org) the site is
+// served from the root, so base must be '/'. The /vishnu-sahasranamam/ sub-path
+// was only needed when served directly from github.io without a custom domain.
 export default defineConfig({
   plugins: [react()],
-  base: process.env.NODE_ENV === 'production' ? '/vishnu-sahasranamam/' : '/',
+  base: '/',
 })
