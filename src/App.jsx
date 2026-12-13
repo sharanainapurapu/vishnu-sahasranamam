@@ -141,25 +141,30 @@ function App() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 py-10">
-        <header className="flex items-center gap-4 mb-8">
-          {/* Home pill — back to main site */}
-          <a
-            href="https://austinhanuman.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Go to Austin Hanuman home"
-            className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-paper-line bg-paper-card text-sm font-semibold text-ink-700 hover:bg-paper-bg hover:border-ink-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500 whitespace-nowrap"
-          >
-            <Home className="w-4 h-4 flex-shrink-0" />
-            <span>MDYC Home</span>
-          </a>
+        <header className="flex flex-col gap-3 mb-8">
+          {/* Row 1 (mobile) / part of single row (desktop): Home button */}
+          <div className="flex items-center gap-4">
+            <a
+              href="https://austinhanuman.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Go to Austin Hanuman home"
+              className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-paper-line bg-paper-card text-sm font-semibold text-ink-700 hover:bg-paper-bg hover:border-ink-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500 whitespace-nowrap"
+            >
+              <Home className="w-4 h-4 flex-shrink-0" />
+              <span>MDYC Home</span>
+            </a>
+          </div>
 
-          <img src={SWAMIJI_IMG} alt="Swamiji blessing"
-               className="w-14 h-14 rounded-full object-cover flex-shrink-0" loading="eager" />
-          <div>
-            <h1 className="font-serif font-medium text-2xl md:text-[26px] tracking-tight text-ink-900 leading-none">
-              Vishnu Sahasranamam
-            </h1>
+          {/* Row 2: Swamiji photo + title */}
+          <div className="flex items-center gap-4">
+            <img src={SWAMIJI_IMG} alt="Swamiji blessing"
+                 className="w-14 h-14 rounded-full object-cover flex-shrink-0" loading="eager" />
+            <div>
+              <h1 className="font-serif font-medium text-2xl md:text-[26px] tracking-tight text-ink-900 leading-none">
+                Vishnu Sahasranamam
+              </h1>
+            </div>
           </div>
         </header>
 
