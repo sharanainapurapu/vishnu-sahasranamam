@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <!-- Outer flame ring — 16 pointed tips -->
+  <g fill="#d2691e" fill-opacity="0.30">
+    <polygon points="250,4   238,52  262,52"  transform="rotate(0    250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(22.5 250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(45   250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(67.5 250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(90   250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(112.5 250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(135  250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(157.5 250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(180  250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(202.5 250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(225  250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(247.5 250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(270  250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(292.5 250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(315  250 250)"/>
+    <polygon points="250,4   238,52  262,52"  transform="rotate(337.5 250 250)"/>
+  </g>
+
+  <!-- Outer rim double ring -->
+  <circle cx="250" cy="250" r="232" stroke="#d2691e" stroke-width="7" fill="none"/>
+  <circle cx="250" cy="250" r="220" stroke="#d2691e" stroke-width="2" fill="none"/>
+
+  <!-- 16 spokes -->
+  <g stroke="#d2691e" stroke-width="3.5" stroke-linecap="round">
+    <line x1="250" y1="62"  x2="250" y2="438" transform="rotate(0    250 250)"/>
+    <line x1="250" y1="62"  x2="250" y2="438" transform="rotate(22.5 250 250)"/>
+    <line x1="250" y1="62"  x2="250" y2="438" transform="rotate(45   250 250)"/>
+    <line x1="250" y1="62"  x2="250" y2="438" transform="rotate(67.5 250 250)"/>
+    <line x1="250" y1="62"  x2="250" y2="438" transform="rotate(90   250 250)"/>
+    <line x1="250" y1="62"  x2="250" y2="438" transform="rotate(112.5 250 250)"/>
+    <line x1="250" y1="62"  x2="250" y2="438" transform="rotate(135  250 250)"/>
+    <line x1="250" y1="62"  x2="250" y2="438" transform="rotate(157.5 250 250)"/>
+  </g>
+
+  <!-- Lotus petal ring — 16 petals -->
+  <g fill="#d2691e" fill-opacity="0.16">
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(0    250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(22.5 250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(45   250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(67.5 250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(90   250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(112.5 250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(135  250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(157.5 250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(180  250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(202.5 250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(225  250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(247.5 250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(270  250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(292.5 250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(315  250 250)"/>
+    <ellipse cx="250" cy="102" rx="13" ry="28" transform="rotate(337.5 250 250)"/>
+  </g>
+
+  <!-- Inner rings -->
+  <circle cx="250" cy="250" r="168" stroke="#d2691e" stroke-width="2.5" fill="none"/>
+  <circle cx="250" cy="250" r="150" stroke="#d2691e" stroke-width="1.5" stroke-dasharray="8 5" fill="none"/>
+  <circle cx="250" cy="250" r="115" stroke="#d2691e" stroke-width="2" fill="none"/>
+
+  <!-- Inner 8-petal lotus -->
+  <g fill="#d2691e" fill-opacity="0.13">
+    <ellipse cx="250" cy="155" rx="16" ry="38" transform="rotate(0   250 250)"/>
+    <ellipse cx="250" cy="155" rx="16" ry="38" transform="rotate(45  250 250)"/>
+    <ellipse cx="250" cy="155" rx="16" ry="38" transform="rotate(90  250 250)"/>
+    <ellipse cx="250" cy="155" rx="16" ry="38" transform="rotate(135 250 250)"/>
+    <ellipse cx="250" cy="155" rx="16" ry="38" transform="rotate(180 250 250)"/>
+    <ellipse cx="250" cy="155" rx="16" ry="38" transform="rotate(225 250 250)"/>
+    <ellipse cx="250" cy="155" rx="16" ry="38" transform="rotate(270 250 250)"/>
+    <ellipse cx="250" cy="155" rx="16" ry="38" transform="rotate(315 250 250)"/>
+  </g>
+
+  <!-- Hub -->
+  <circle cx="250" cy="250" r="58"  stroke="#d2691e" stroke-width="3.5" fill="none"/>
+  <circle cx="250" cy="250" r="40"  fill="#d2691e" fill-opacity="0.10"/>
+  <circle cx="250" cy="250" r="22"  stroke="#d2691e" stroke-width="2" fill="none"/>
+  <circle cx="250" cy="250" r="9"   fill="#d2691e" fill-opacity="0.28"/>
+</svg>
