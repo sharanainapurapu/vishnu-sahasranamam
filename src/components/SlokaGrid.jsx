@@ -30,7 +30,6 @@ const SlokaGrid = ({
     <div>
       <div className="flex items-center justify-between mb-2">
         <h3 className="font-serif font-medium text-lg text-ink-900">Verses</h3>
-        <span className="text-sm text-ink-500">{doneCount} / {enabledCount} · {percent}%</span>
       </div>
       <p className="text-xs text-ink-500 mb-4">
         Tap a verse to select it, then press Play. Tap a second to set a range.

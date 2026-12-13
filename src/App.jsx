@@ -6,7 +6,8 @@ import { loadData, itemsForMode, displayItemForRange } from './utils/manifest'
 import { DEFAULT_MODE } from './config'
 
 const SWAMIJI_IMG = `${import.meta.env.BASE_URL}images/swamiji.png`
-const CHAKRA_IMG  = `${import.meta.env.BASE_URL}images/chakra.svg`
+const SHANKU_IMG  = `${import.meta.env.BASE_URL}images/shanku.svg`
+const CHAKRAM_IMG = `${import.meta.env.BASE_URL}images/chakram.svg`
 
 const firstEnabledFrom = (items, from = 0) => {
   for (let i = Math.max(0, from); i < items.length; i++) if (items[i].enabled) return i
@@ -116,32 +117,41 @@ function App() {
     : null
 
   return (
-    <div className="min-h-screen bg-paper-bg relative">
-      {/* Sudarshana Chakra watermark — fixed, centred, low opacity */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 flex items-center justify-center z-0"
-      >
+    <div className="min-h-screen bg-paper-bg relative overflow-x-hidden">
+      {/* Shankha — peeks in from the left edge, behind the PracticeCard */}
+      <div aria-hidden="true" className="pointer-events-none fixed left-0 top-[10vh] z-0 select-none">
         <img
-          src={CHAKRA_IMG}
+          src={SHANKU_IMG}
           alt=""
-          className="w-[min(90vw,90vh)] opacity-[0.055] select-none"
+          className="opacity-[0.065] w-[min(38vw,320px)]"
+          style={{ transform: 'translateX(-38%)' }}
+          draggable="false"
+        />
+      </div>
+
+      {/* Chakram — peeks in from the right edge, behind the SelectionCard */}
+      <div aria-hidden="true" className="pointer-events-none fixed right-0 top-[8vh] z-0 select-none">
+        <img
+          src={CHAKRAM_IMG}
+          alt=""
+          className="opacity-[0.065] w-[min(38vw,320px)]"
+          style={{ transform: 'translateX(38%)' }}
           draggable="false"
         />
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 py-10">
         <header className="flex items-center gap-4 mb-8">
-          {/* Home link — back to main site */}
+          {/* Home pill — back to main site */}
           <a
             href="https://austinhanuman.org/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Go to Austin Hanuman home"
-            title="Austin Hanuman home"
-            className="flex-shrink-0 w-9 h-9 grid place-items-center rounded-full border border-paper-line bg-paper-card text-ink-500 hover:text-ink-900 hover:border-ink-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500"
+            className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-paper-line bg-paper-card text-sm font-semibold text-ink-700 hover:bg-paper-bg hover:border-ink-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500 whitespace-nowrap"
           >
-            <Home className="w-4 h-4" />
+            <Home className="w-4 h-4 flex-shrink-0" />
+            <span>Austin Hanuman</span>
           </a>
 
           <img src={SWAMIJI_IMG} alt="Swamiji blessing"

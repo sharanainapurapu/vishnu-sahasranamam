@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" fill="none">
+  <!-- Main conch body — wide bell opening at top, tapering to spire at bottom -->
+  <path d="
+    M 80 110
+    C 40 130, 20 180, 30 230
+    C 40 280, 70 310, 100 330
+    C 125 348, 150 358, 165 370
+    C 178 380, 182 395, 180 415
+    C 178 432, 172 448, 168 460
+    C 165 470, 168 480, 175 482
+    C 182 484, 190 478, 194 468
+    C 200 452, 202 432, 200 412
+    C 198 390, 192 372, 205 355
+    C 220 336, 255 322, 278 300
+    C 308 272, 325 230, 320 185
+    C 315 142, 292 108, 258 90
+    C 228 74, 190 72, 160 80
+    C 130 88, 100 100, 80 110
+    Z
+  " stroke="#d2691e" stroke-width="5" fill="#d2691e" fill-opacity="0.08"/>
+
+  <!-- Bell opening rim — the wide mouth of the conch -->
+  <path d="
+    M 80 110
+    C 70 95, 72 78, 85 68
+    C 100 56, 125 55, 150 58
+    C 175 61, 195 70, 200 82
+    C 205 94, 195 108, 180 114
+    C 160 122, 128 120, 105 116
+    C 92 113, 83 112, 80 110
+    Z
+  " stroke="#d2691e" stroke-width="3" fill="#d2691e" fill-opacity="0.14"/>
+
+  <!-- Spiral whorl lines on the body — traditional ribbing -->
+  <path d="M 155 95  C 200 92, 255 110, 275 148" stroke="#d2691e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M 120 118 C 170 108, 240 120, 272 162" stroke="#d2691e" stroke-width="2"   stroke-linecap="round" fill="none"/>
+  <path d="M 90  148 C 145 130, 230 138, 268 182" stroke="#d2691e" stroke-width="2"   stroke-linecap="round" fill="none"/>
+  <path d="M 68  185 C 125 160, 220 162, 262 202" stroke="#d2691e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M 58  225 C 110 198, 210 196, 258 228" stroke="#d2691e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M 62  268 C 108 245, 205 242, 248 266" stroke="#d2691e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M 80  305 C 118 290, 198 290, 238 305" stroke="#d2691e" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Central spiral eye -->
+  <circle cx="195" cy="168" r="30" stroke="#d2691e" stroke-width="3" fill="none"/>
+  <circle cx="195" cy="168" r="18" stroke="#d2691e" stroke-width="2" fill="none"/>
+  <circle cx="195" cy="168" r="8"  fill="#d2691e" fill-opacity="0.22"/>
+  <path d="M 195 138 C 210 148, 218 162, 215 178 C 212 192, 200 200, 188 196" stroke="#d2691e" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Spire tip decoration -->
+  <ellipse cx="178" cy="472" rx="10" ry="5" fill="#d2691e" fill-opacity="0.20"/>
+
+  <!-- Decorative bands along the body -->
+  <path d="M 72 198 C 150 182, 262 190, 310 215" stroke="#d2691e" stroke-width="1" stroke-dasharray="5 4" fill="none"/>
+  <path d="M 65 248 C 140 234, 255 240, 300 258" stroke="#d2691e" stroke-width="1" stroke-dasharray="5 4" fill="none"/>
+</svg>

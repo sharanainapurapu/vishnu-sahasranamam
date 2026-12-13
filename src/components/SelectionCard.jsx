@@ -44,7 +44,7 @@ const SelectionCard = ({
         {hasSelection && (
           <button
             onClick={hasRange ? onPlayRange : onPlaySingle}
-            className="mt-4 w-full py-3 rounded-lg bg-ink-900 text-white text-[15px] font-semibold hover:bg-ink-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500"
+            className="mt-4 w-full px-4 py-3 min-h-[52px] rounded-lg bg-ink-900 text-white text-[15px] font-semibold leading-snug text-center whitespace-normal hover:bg-ink-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500"
           >
             {playLabel}
           </button>
