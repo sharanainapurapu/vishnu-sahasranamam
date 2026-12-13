@@ -118,24 +118,24 @@ function App() {
 
   return (
     <div className="min-h-screen bg-paper-bg relative overflow-x-hidden">
-      {/* Shankha — peeks in from the left edge, behind the PracticeCard */}
-      <div aria-hidden="true" className="pointer-events-none fixed left-0 top-[10vh] z-0 select-none">
+      {/* Shankha — beside the left card, partially behind it */}
+      <div aria-hidden="true" className="pointer-events-none fixed left-0 top-[12vh] z-0 select-none">
         <img
           src={SHANKU_IMG}
           alt=""
-          className="opacity-[0.065] w-[min(38vw,320px)]"
-          style={{ transform: 'translateX(-38%)' }}
+          className="opacity-[0.12] w-[min(42vw,340px)]"
+          style={{ transform: 'translateX(-30%)' }}
           draggable="false"
         />
       </div>
 
-      {/* Chakram — peeks in from the right edge, behind the SelectionCard */}
-      <div aria-hidden="true" className="pointer-events-none fixed right-0 top-[8vh] z-0 select-none">
+      {/* Chakram — beside the right card, partially behind it */}
+      <div aria-hidden="true" className="pointer-events-none fixed right-0 top-[10vh] z-0 select-none">
         <img
           src={CHAKRAM_IMG}
           alt=""
-          className="opacity-[0.065] w-[min(38vw,320px)]"
-          style={{ transform: 'translateX(38%)' }}
+          className="opacity-[0.12] w-[min(42vw,340px)]"
+          style={{ transform: 'translateX(30%)' }}
           draggable="false"
         />
       </div>
