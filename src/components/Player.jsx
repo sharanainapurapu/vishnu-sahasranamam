@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Play, Pause, SkipBack, SkipForward } from 'lucide-react'
-import { getItemLabel } from '../utils/slokaLabels'
+import { getItemLabel, getRangeLabel } from '../utils/slokaLabels'
 import { getAudioUrl, prefetchAudio } from '../utils/audioLoader'
 import { SPEED_OPTIONS, isSpeedEnabled } from '../config'
 
@@ -207,17 +207,30 @@ const Player = ({
   useEffect(() => {
     if (!('mediaSession' in navigator) || !item) return
     try {
-      const title = rangeMode ? `${getItemLabel(item)} · Range` : getItemLabel(item)
+      // Build a meaningful lock-screen title:
+      //   Single:        "Sloka 26 · Uttarapīṭhikā"
+      //   Range playing: "Slokas 8–12  [Range: Pūrvapīṭhikā 1–5 → Namavali 61–70]"
+      const currentLabel = getItemLabel(item)
+      const sectionName  = item.sectionName || ''
+      let title, artist
+      if (rangeMode && items[rangeStart] && items[rangeEnd] && rangeStart !== rangeEnd) {
+        const rLabel = getRangeLabel(items, rangeStart, rangeEnd)
+        title  = currentLabel
+        artist = `Range: ${rLabel}`
+      } else {
+        title  = currentLabel
+        artist = sectionName
+      }
       // eslint-disable-next-line no-undef
       navigator.mediaSession.metadata = new MediaMetadata({
-        title, artist: MEDIA_ALBUM, album: MEDIA_ALBUM,
+        title, artist, album: MEDIA_ALBUM,
         artwork: [
           { src: MEDIA_ARTWORK, sizes: '512x512', type: 'image/png' },
           { src: MEDIA_ARTWORK, sizes: '256x256', type: 'image/png' },
         ],
       })
     } catch (e) { /* unsupported */ }
-  }, [item?.audioKey, rangeMode])
+  }, [item?.audioKey, rangeMode, rangeStart, rangeEnd])
 
   useEffect(() => {
     if (!('mediaSession' in navigator)) return

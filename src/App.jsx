@@ -1,10 +1,12 @@
 import { useState, useEffect, useMemo } from 'react'
+import { Home } from 'lucide-react'
 import PracticeCard from './components/PracticeCard'
 import SelectionCard from './components/SelectionCard'
 import { loadData, itemsForMode, displayItemForRange } from './utils/manifest'
 import { DEFAULT_MODE } from './config'
 
 const SWAMIJI_IMG = `${import.meta.env.BASE_URL}images/swamiji.png`
+const CHAKRA_IMG  = `${import.meta.env.BASE_URL}images/chakra.svg`
 
 const firstEnabledFrom = (items, from = 0) => {
   for (let i = Math.max(0, from); i < items.length; i++) if (items[i].enabled) return i
@@ -87,8 +89,10 @@ function App() {
   }
 
   // Play the current single selection (from the Play button).
+  // Single selections loop infinitely just like a range — rangeMode=true with
+  // start===end is the existing "replay in place" path in Player.
   const handlePlaySingle = () => {
-    setRangeMode(false)
+    setRangeMode(true)
     setCurrentIndex(selStart)
     setAutoPlay(true)
   }
@@ -112,18 +116,40 @@ function App() {
     : null
 
   return (
-    <div className="min-h-screen bg-paper-bg">
-      <div className="max-w-5xl mx-auto px-5 py-10">
+    <div className="min-h-screen bg-paper-bg relative">
+      {/* Sudarshana Chakra watermark — fixed, centred, low opacity */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 flex items-center justify-center z-0"
+      >
+        <img
+          src={CHAKRA_IMG}
+          alt=""
+          className="w-[min(90vw,90vh)] opacity-[0.055] select-none"
+          draggable="false"
+        />
+      </div>
+
+      <div className="relative z-10 max-w-5xl mx-auto px-5 py-10">
         <header className="flex items-center gap-4 mb-8">
+          {/* Home link — back to main site */}
+          <a
+            href="https://austinhanuman.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Go to Austin Hanuman home"
+            title="Austin Hanuman home"
+            className="flex-shrink-0 w-9 h-9 grid place-items-center rounded-full border border-paper-line bg-paper-card text-ink-500 hover:text-ink-900 hover:border-ink-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500"
+          >
+            <Home className="w-4 h-4" />
+          </a>
+
           <img src={SWAMIJI_IMG} alt="Swamiji blessing"
-               className="w-14 h-14 rounded-full object-cover" loading="eager" />
+               className="w-14 h-14 rounded-full object-cover flex-shrink-0" loading="eager" />
           <div>
             <h1 className="font-serif font-medium text-2xl md:text-[26px] tracking-tight text-ink-900 leading-none">
               Vishnu Sahasranamam
             </h1>
-            <p className="text-sm text-ink-500 mt-1">
-              Learning app for kids{items.length ? ` · ${items.filter(i => i.enabled).length} verses` : ''}
-            </p>
           </div>
         </header>
 

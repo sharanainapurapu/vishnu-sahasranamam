@@ -10,6 +10,29 @@ export const getItemLabel = (item) => {
 
 export const getSectionTitle = (sectionKey) => getSectionName(sectionKey)
 
+// Label for a range selection spanning items[lo]..items[hi].
+// - Single item:       "Sloka 3"  or  "Slokas 1–7"
+// - Multi same section: "Slokas 1–7 → Slokas 8–12"
+// - Multi cross-section: "Pūrvapīṭhikā 1–5 → Namavali 61–70"
+export const getRangeLabel = (items, lo, hi) => {
+  if (!items || !items.length) return ''
+  const last = items.length - 1
+  const a = Math.max(0, Math.min(last, lo))
+  const b = Math.max(0, Math.min(last, hi))
+  const first = items[a]
+  const end = items[b]
+  if (!first) return ''
+  if (a === b) return getItemLabel(first)
+  const firstLabel = first.start === first.end ? String(first.start) : `${first.start}–${first.end}`
+  const endLabel   = end.start === end.end     ? String(end.start)   : `${end.start}–${end.end}`
+  if (first.section === end.section) {
+    return `Slokas ${firstLabel} → ${endLabel}`
+  }
+  const secA = getSectionName(first.section)
+  const secB = getSectionName(end.section)
+  return `${secA} ${firstLabel} → ${secB} ${endLabel}`
+}
+
 // Group a flat item list (for one mode) by section, preserving order, so the
 // range dropdowns and grid can show section headers. Option values are the
 // item's index in the flat list.

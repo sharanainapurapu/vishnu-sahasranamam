@@ -5,8 +5,21 @@ import { getItemLabel } from '../utils/slokaLabels'
 // The verse text, auto-scaled so each authored line stays on one row and the
 // line-break shape is identical across devices (only font size changes). This
 // gives a learner one stable visual to memorise.
-const MAX_FONT = 27
+//
+// A± stepper lets the user nudge the size up or down. It works by adjusting a
+// user-chosen target size, clamped between MIN_FONT and the auto-fit ceiling
+// (the largest size that still fits every line in the available width). That
+// ceiling is recomputed on resize, so "enlarge" can never cause horizontal
+// scroll or break the newline constraint.
+const MAX_FONT = 27   // absolute upper limit — above this lines overflow on most screens
 const MIN_FONT = 11
+const STEP     = 2    // px per A+/A− tap
+const LS_KEY   = 'vsn.fontSize'
+
+const loadSaved = () => {
+  try { const v = parseInt(localStorage.getItem(LS_KEY), 10); return isNaN(v) ? null : v }
+  catch { return null }
+}
 
 const SlokaDisplay = ({ item, language }) => {
   const theme = getSectionTheme(item?.section)
@@ -18,29 +31,32 @@ const SlokaDisplay = ({ item, language }) => {
   const lines = useMemo(() => (shown.length ? shown.split('\n') : ['']), [shown])
 
   const containerRef = useRef(null)
-  const measureRef = useRef(null)
-  const [fontSize, setFontSize] = useState(MAX_FONT)
-  const [scale, setScale] = useState(1)
+  const measureRef   = useRef(null)
+  const [ceiling, setCeiling]   = useState(MAX_FONT)  // auto-fit max for current width
+  const [userSize, setUserSize] = useState(() => loadSaved() ?? MAX_FONT)
+  const [scale, setScale]       = useState(1)
 
+  // The final rendered font size is the user's choice clamped to the auto-fit
+  // ceiling so lines never overflow.
+  const fontSize = Math.max(MIN_FONT, Math.min(ceiling, userSize))
+
+  // Recompute the ceiling (and horizontal squeeze) whenever content or width changes.
   useLayoutEffect(() => {
     const container = containerRef.current
-    const measure = measureRef.current
+    const measure   = measureRef.current
     if (!container || !measure) return
     const fit = () => {
       const available = container.clientWidth
       if (!available) return
-      const widest = measure.scrollWidth // widest line at MAX_FONT
+      const widest = measure.scrollWidth
       if (!widest) return
       const target = available * 0.98
-      // Ideal font to fit by size alone.
-      const ideal = MAX_FONT * (target / widest)
-      const size = Math.max(MIN_FONT, Math.min(MAX_FONT, Math.floor(ideal)))
-      // If even the MIN_FONT floor is too wide (very narrow screens), squeeze
-      // the block horizontally the rest of the way so the line shape is kept
-      // and nothing clips.
-      const widthAtSize = widest * (size / MAX_FONT)
+      const ideal  = MAX_FONT * (target / widest)
+      const newCeiling = Math.max(MIN_FONT, Math.min(MAX_FONT, Math.floor(ideal)))
+      setCeiling(newCeiling)
+      // If even MIN_FONT is too wide, squeeze horizontally to prevent clipping.
+      const widthAtSize = widest * (newCeiling / MAX_FONT)
       const extra = widthAtSize > target ? target / widthAtSize : 1
-      setFontSize(size)
       setScale(Math.max(0.5, Math.min(1, extra)))
     }
     fit()
@@ -48,6 +64,17 @@ const SlokaDisplay = ({ item, language }) => {
     ro.observe(container)
     return () => ro.disconnect()
   }, [lines, language])
+
+  const handleSizeChange = (delta) => {
+    setUserSize((prev) => {
+      const next = Math.max(MIN_FONT, Math.min(MAX_FONT, prev + delta))
+      try { localStorage.setItem(LS_KEY, String(next)) } catch {}
+      return next
+    })
+  }
+
+  const canIncrease = userSize < ceiling
+  const canDecrease = userSize > MIN_FONT
 
   return (
     <div
@@ -61,8 +88,33 @@ const SlokaDisplay = ({ item, language }) => {
             {sectionLabel}
           </div>
         </div>
-        <div className="text-sm font-medium" style={{ color: theme.text }}>
-          {getItemLabel(item)}
+        <div className="flex items-center gap-3">
+          {/* A± size stepper */}
+          <div className="flex items-center gap-1" role="group" aria-label="Text size">
+            <button
+              type="button"
+              onClick={() => handleSizeChange(-STEP)}
+              disabled={!canDecrease}
+              aria-label="Decrease text size"
+              className="w-7 h-7 grid place-items-center rounded-md text-xs font-bold border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500 disabled:opacity-30 disabled:cursor-not-allowed"
+              style={{ color: theme.text, borderColor: theme.dot, backgroundColor: theme.soft }}
+            >
+              A−
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSizeChange(+STEP)}
+              disabled={!canIncrease}
+              aria-label="Increase text size"
+              className="w-7 h-7 grid place-items-center rounded-md text-sm font-bold border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-saff-500 disabled:opacity-30 disabled:cursor-not-allowed"
+              style={{ color: theme.text, borderColor: theme.dot, backgroundColor: theme.soft }}
+            >
+              A+
+            </button>
+          </div>
+          <div className="text-sm font-medium" style={{ color: theme.text }}>
+            {getItemLabel(item)}
+          </div>
         </div>
       </div>
 
@@ -82,23 +134,17 @@ const SlokaDisplay = ({ item, language }) => {
         </div>
 
         {shown ? (
-          // Cap the height so a long clip (a non-tutorial bundle, or a long
-          // tutorial verse) scrolls inside the card instead of stretching it.
           <div className="grid-scroll max-h-[45vh] overflow-y-auto">
             <div
               className={`text-center font-serif text-ink-900 sloka-text-${language}`}
               style={{
                 fontSize: `${fontSize}px`,
                 lineHeight: 1.75,
-                // On very narrow screens, squeeze horizontally so long lines
-                // never clip while keeping each line on one row.
                 transform: scale < 1 ? `scaleX(${scale})` : undefined,
                 transformOrigin: 'center',
               }}
             >
               {lines.map((line, i) => {
-                // A "§N" marker line renders as a small sloka-number chip, not
-                // as verse text. It separates stacked verses in a range/bundle.
                 if (line.startsWith('§')) {
                   return (
                     <div
